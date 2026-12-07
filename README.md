@@ -30,14 +30,15 @@ The reporter is published to Maven Central as `de.musichin.ktlint.reporter:ktlin
 Add it to the classpath ktlint runs with, not to your project's dependencies, and select it with the reporter id `jsonlines`.
 
 ## 🔗 Compatibility
-| ktlint   | Reporter                |
-|----------|-------------------------|
-| 2.x      | latest 2.x *(upcoming)* |
-| 1.x      | latest 1.x (≥ 1.2.0)    |
-| 0.43.x   | 1.1.0                   |
-| < 0.43.0 | 1.0.1                   |
+| ktlint   | Reporter             |
+|----------|----------------------|
+| 2.x      | latest 2.x           |
+| 1.x      | latest 1.x (≥ 1.2.0) |
+| 0.43.x   | 1.1.0                |
+| < 0.43.0 | 1.0.1                |
 
 The reporter's major version follows ktlint's major version.
+Reporter 2.x requires Java 17 or newer, the same as ktlint 2.x.
 
 ## Example
 For the Kotlin file:
@@ -46,12 +47,12 @@ data class Address(val street: String, val zip:String)
 ```
 the following JSON lines are generated:
 ```json
-{"file": "Address.kt", "line": 1, "column": 20, "message": "Newline expected after opening parenthesis", "rule": "standard:class-signature"}
-{"file": "Address.kt", "line": 1, "column": 40, "message": "Parameter should start on a newline", "rule": "standard:class-signature"}
-{"file": "Address.kt", "line": 1, "column": 47, "message": "Whitespace after ':' is missing", "rule": "standard:parameter-list-spacing"}
-{"file": "Address.kt", "line": 1, "column": 48, "message": "Missing spacing after \":\"", "rule": "standard:colon-spacing"}
-{"file": "Address.kt", "line": 1, "column": 54, "message": "File must end with a newline (\\n)", "rule": "standard:final-newline"}
-{"file": "Address.kt", "line": 1, "column": 54, "message": "Newline expected before closing parenthesis", "rule": "standard:class-signature"}
+{"file": "Address.kt", "line": 1, "column": 54, "message": "File must end with a newline (\\n) (can be auto-corrected)", "rule": "standard:final-newline"}
+{"file": "Address.kt", "line": 1, "column": 20, "message": "Newline expected after opening parenthesis (can be auto-corrected)", "rule": "standard:class-signature"}
+{"file": "Address.kt", "line": 1, "column": 40, "message": "Parameter should start on a newline (can be auto-corrected)", "rule": "standard:class-signature"}
+{"file": "Address.kt", "line": 1, "column": 54, "message": "Newline expected before closing parenthesis (can be auto-corrected)", "rule": "standard:class-signature"}
+{"file": "Address.kt", "line": 1, "column": 47, "message": "Whitespace after ':' is missing (can be auto-corrected)", "rule": "standard:parameter-list-spacing"}
+{"file": "Address.kt", "line": 1, "column": 48, "message": "Missing spacing after ':' (can be auto-corrected)", "rule": "standard:colon-spacing"}
 ```
 Each line has the same fields as an entry of ktlint's built-in `json` reporter, but issues are streamed one per line instead of being grouped by file.
 Autocorrected issues and issues suppressed by a baseline are not reported.
