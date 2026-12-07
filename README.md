@@ -1,5 +1,5 @@
 # 🛠 ktlint JSON Lines reporter
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-blue.svg)](http://kotlinlang.org)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-blue.svg)](http://kotlinlang.org)
 [![CI](https://github.com/musichin/ktlint-jsonlines-reporter/actions/workflows/ci.yml/badge.svg)](https://github.com/musichin/ktlint-jsonlines-reporter/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/musichin/ktlint-jsonlines-reporter/branch/main/graph/badge.svg?token=I2LXI4OUBT)](https://codecov.io/gh/musichin/ktlint-jsonlines-reporter)
 [![Release](https://img.shields.io/github/v/release/musichin/ktlint-jsonlines-reporter)](https://github.com/musichin/ktlint-jsonlines-reporter/releases)
